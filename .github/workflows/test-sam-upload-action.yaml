@@ -24,6 +24,19 @@ jobs:
           repository: govuk-one-login/devplatform-demo-sam-app
           path: demo
 
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "11"
+
+      - name: Check Java and Gradle versions
+        working-directory: demo/sam-app2/HelloWorldFunction
+        run: |
+          java -version
+          echo "JAVA_HOME=$JAVA_HOME"
+          ./gradlew --version
+
       - name: Build demo SAM app
         uses: govuk-one-login/github-actions/sam/build-application@5480cced560e896dea12c47ea33e548a4d093e65
         with:
